@@ -1,0 +1,355 @@
+<!-- product.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .star {
+      font-size: 1.5rem;
+      color: #ccc;
+      cursor: pointer;
+    }
+    .star.checked {
+      color: #ffc107;
+    }
+    .product-price {
+      color: green;
+      font-weight: bold;
+    }
+   .col-md-6 img{
+      margin: 10px 10px;
+    }
+    .col img{
+      width: 250px;
+      height: 200px;
+      margin:20px 20px;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container-fluid py-5">
+    <div class="row mb-5">
+      <div class="col-md-6">
+        <img id="product-image" src="" class="img-fluid" alt="Product" />
+      </div>
+      <div class="col-md-6">
+        <h2 id="product-title"></h2>
+        <p class="product-price" id="product-price"></p>
+        <p id="product-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. This is a great product.</p>
+      </div>
+    </div>
+    <div class="text-center mb-1">
+      <h4>Rate this Product</h4>
+      <div id="star-container" class="mb-1"></div>
+      <textarea id="review-text" class="form-control mb-2" rows="3" placeholder="Write your review here..."></textarea>
+      <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+      <div id="review-output" class="mt-3 text-muted"></div>
+    </div>
+
+
+      <div class="container-fluid py-5">
+    <div class="row">
+      
+    </div>
+  <div class="container-fluid py-5">
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(1)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/y/s/k/-original-imahdv5tbb8xhcha.jpeg?q=70&crop=false" class="img" alt="Headphones"/>
+          <div class="card-body">
+            <h5 class="card-title">MOTOROLA G96 5G (Pantone Dresden Blue, 256 GB)  (8 GB RAM)</h5>
+            <p class="product-price">₹19,999</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(2)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/m/d/-original-imahf47f6fgxwh9a.jpeg?q=70&crop=false" class="card-img-top" alt="Smart Watch" />
+          <div class="card-body">
+            <h5 class="card-title">realme P4 5G (Steel Grey, 128 GB)  (6 GB RAM)</h5>
+            <p class="product-price">₹18,499</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(3)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/8/i/4/-original-imaheh2wd5pahubm.jpeg?q=70&crop=false" class="card-img-top" alt="Speaker" />
+          <div class="card-body">
+            <h5 class="card-title">Samsung Galaxy F36 5G (Violet, 128 GB)  (8 GB RAM)</h5>
+            <p class="product-price">₹18,999</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(4)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/6/9/t/-original-imahfkvfhpfaftmb.jpeg?q=70" class="card-img-top" alt="Fitness Tracker" />
+          <div class="card-body">
+            <h5 class="card-title">vivo T4 Lite 5G Charger in the Box (Titanium Gold, 128 GB)  (4 GB RAM)</h5>
+            <p class="product-price">₹9,999</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      <!-- Product 1 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(5)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/television/r/q/p/google-tv-rgt55gt8724uhd-google-tv-rgt55gt8724uhd-reliance-original-imah9gqkz5hzhghf.jpeg?q=70" class="card-img-top" alt="Headphones" id="tv"/>
+          <div class="card-body">
+            <h5 class="card-title">Reliance 139 cm (55 inch) QLED Ultra HD (4K)</h5>
+            <p class="product-price">₹35,980</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(6)">
+          <img src="https://rukminim2.flixcart.com/image/312/312/xif0q/television/o/s/0/webos-tv-rgt55wb3972uhd-webos-tv-rgt55wb3972uhd-reliance-original-imah9gqkgwa8avxf.jpeg?q=70" class="card-img-top" alt="Smart Watch" id="tv" />
+          <div class="card-body">
+            <h5 class="card-title">Reliance 139 cm (55 inch) QLED Ultra HD (4K)</h5>
+            <p class="product-price">₹35,499</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(7)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/ko0d6kw0/speaker/home-theatre/o/i/g/mms8085b-94-philips-original-imag2k3tn8zrgw4f.jpeg?q=70" class="card-img-top" alt="Speaker" />
+          <div class="card-body">
+            <h5 class="card-title">PHILIPS MMS8085B/94 Convertible 80 W Bluetooth Home Theatre</h5>
+            <p class="product-price">₹6,499</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(8)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/speaker/tower-speaker/7/4/k/premium-speaker-karaoke-dual-wireless-mic-powerful-bass-rzg-original-imah3gg3tjdf8yf5.jpeg?q=70" class="card-img-top" alt="Fitness Tracker" />
+          <div class="card-body">
+            <h5 class="card-title">RZW Audacity Digital Soundbar </h5>
+            <p class="product-price">₹838</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+      <!-- Product 1 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(9)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/musical-toy/q/v/x/talking-tom-cat-toy-for-kids-speaking-repeats-what-you-say-best-original-imahbdcz3zfa6gyc.jpeg?q=70" class="card-img-top" alt="Headphones" />
+          <div class="card-body">
+            <h5 class="card-title">LooknlveSports Musical Car Rotate 360° With Flashing Light & Music</h5>
+            <p class="product-price">₹309</p>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(10)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/musical-toy/r/p/a/electric-helicopter-for-kids-with-bumpngo-action-and-mood-lights-original-imahfjc6y92ux7s9.jpeg?q=70" class="card-img-top" alt="Smart Watch" />
+          <div class="card-body">
+            <h5 class="card-title">FunToys Electric Helicopter for Kids with BumpNGo</h5>
+            <p class="product-price">₹450</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(11)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/u/j/k/-original-imagx8ncm5ra8nmg.jpeg?q=70" class="card-img-top" alt="Speaker" />
+          <div class="card-body">
+            <h5 class="card-title">Fastrack Revoltt XR1-1.38|BT Calling</h5>
+            <p class="product-price">₹1,499</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col">
+        <div class="card product-card h-100 text-center" onclick="goToProduct(4)">
+          <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/a/8/x/-original-imah4fe3h5jqacka.jpeg?q=70" class="card-img-top" alt="Fitness Tracker" />
+          <div class="card-body">
+            <h5 class="card-title">Fire-Boltt Ninja Talk 35.3mm (1.39) Round Bluetoot</h5>
+            <p class="product-price">₹1,399</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<footer style="width: 100%; background-color: #000d11; color: #fff; padding: 40px 0;">
+  <div class="container-fluid">
+    <div class="row text-center text-md-start">
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">🛒 MyShop</h5>
+        <p class="text-white-50">
+          Discover top tech gadgets, smart wearables, and more at unbeatable prices.
+        </p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6 class="fw-bold">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white-50 text-decoration-none">Products</a></li>
+          <li><a href="#" class="text-white-50 text-decoration-none">Contact</a></li>
+          <li><a href="#" class="text-white-50 text-decoration-none">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h6 class="fw-bold">Contact</h6>
+        <p class="text-white-50 mb-1"><i class="bi bi-envelope"></i> support@myshop.com</p>
+        <p class="text-white-50"><i class="bi bi-telephone"></i> +1 234 567 8901</p>
+        <div class="mt-2">
+          <a href="#" class="text-white-50 me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white-50 me-3"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white-50"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-light" />
+
+    <div class="text-center text-white-50">
+      &copy; 2025 MyShop. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+   
+  <script>
+    const productData = {
+      1: {
+        title: "MOTOROLA G96 5G (Pantone Dresden Blue, 256 GB)  (8 GB RAM)",
+        price: "₹19,999",
+        image: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/y/s/k/-original-imahdv5tbb8xhcha.jpeg?q=70&crop=false"
+      },
+      2: {
+        title: "realme P4 5G (Steel Grey, 128 GB)  (6 GB RAM)",
+        price: "₹18,499",
+        image: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/2/m/d/-original-imahf47f6fgxwh9a.jpeg?q=70&crop=false"
+      },
+      3: {
+        title: "Samsung Galaxy F36 5G (Violet, 128 GB)  (8 GB RAM",
+        price: "₹18,999",
+        image: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/8/i/4/-original-imaheh2wd5pahubm.jpeg?q=70&crop=false"
+      },
+      4: {
+        title: "vivo T4 Lite 5G Charger in the Box (Titanium Gold, 128 GB)  (4 GB RAM",
+        price: "₹9,999",
+        image: "https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/6/9/t/-original-imahfkvfhpfaftmb.jpeg?q=70"
+      },
+      5: {
+        title: "Reliance 139 cm (55 inch) QLED Ultra HD (4K) Smart Google TV with Fremless Design and Voice Remote.  (RGT55GT8724UHD)",
+        price: "₹35,980",
+        image: "https://rukminim2.flixcart.com/image/312/312/xif0q/television/r/q/p/google-tv-rgt55gt8724uhd-google-tv-rgt55gt8724uhd-reliance-original-imah9gqkz5hzhghf.jpeg?q=70"
+      },
+      6:{
+        title:"Reliance 139 cm (55 inch) QLED Ultra HD (4K) Smart WebOS TV with Metal Body, Fremless Design & Magic Voice Remote",
+        price:"₹35,499",
+        image:"https://rukminim2.flixcart.com/image/312/312/xif0q/television/o/s/0/webos-tv-rgt55wb3972uhd-webos-tv-rgt55wb3972uhd-reliance-original-imah9gqkgwa8avxf.jpeg?q=70"
+      },
+      7:{
+        title:"PHILIPS MMS8085B/94 Convertible 80 W Bluetooth Home Theatre",
+        price:"₹6,499",
+        image:"https://rukminim2.flixcart.com/image/612/612/ko0d6kw0/speaker/home-theatre/o/i/g/mms8085b-94-philips-original-imag2k3tn8zrgw4f.jpeg?q=70"
+
+      },
+      8:{
+        title:"RZW Audacity Digital Soundbar Aux/USB Inputs, Perfect for Mid/Small-Sized Rooms 10 W Bluetooth Home Theatre  (Black- Ideal TV Bluetooth Speaker for Parties, Stereo Channel)",
+        price:"₹838",
+        image:"https://rukminim2.flixcart.com/image/612/612/xif0q/speaker/tower-speaker/7/4/k/premium-speaker-karaoke-dual-wireless-mic-powerful-bass-rzg-original-imah3gg3tjdf8yf5.jpeg?q=70"
+      },
+      9:{
+        title:"LooknlveSports Musical Car Rotate 360° With Flashing Light & Music With Multicolor Lighting",
+        price:"₹309",
+        image:"https://rukminim2.flixcart.com/image/612/612/xif0q/musical-toy/q/v/x/talking-tom-cat-toy-for-kids-speaking-repeats-what-you-say-best-original-imahbdcz3zfa6gyc.jpeg?q=70"
+      },
+      10:{
+        title:"FunToys Electric Helicopter for Kids with BumpNGo Action and Mood Lights Music  (Blue)",
+        price:"₹450",
+        image:"https://rukminim2.flixcart.com/image/612/612/xif0q/musical-toy/r/p/a/electric-helicopter-for-kids-with-bumpngo-action-and-mood-lights-original-imahfjc6y92ux7s9.jpeg?q=70"
+      },
+      11:{
+        title:"Fastrack Revoltt XR1-1.38|BT Calling|Fast Charge|100+ Sports Mode|IP68|Calculator|Fashion Smartwatch  (Black Strap, Free Size)",
+        price:"₹1,499",
+        image:"https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/u/j/k/-original-imagx8ncm5ra8nmg.jpeg?q=70"
+      },
+      12:{
+        title:"Fire-Boltt Ninja Talk 35.3mm (1.39) Round Bluetooth Calling Metal Body,120 Sports Modes Smartwatch",
+        price:"₹1,399",
+        image:"https://rukminim2.flixcart.com/image/612/612/xif0q/smartwatch/a/8/x/-original-imah4fe3h5jqacka.jpeg?q=70"
+
+      }
+    };
+
+    // Load product data
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
+    const product = productData[productId];
+
+    if (product) {
+      document.getElementById("product-title").innerText = product.title;
+      document.getElementById("product-price").innerText = product.price;
+      document.getElementById("product-image").src = product.image;
+    }
+
+    // Render stars
+    const starContainer = document.getElementById("star-container");
+    let selectedRating = 0;
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement("span");
+      star.classList.add("star");
+      star.innerHTML = "&#9733;";
+      star.dataset.value = i;
+
+      star.addEventListener("click", () => {
+        selectedRating = i;
+        document.querySelectorAll(".star").forEach(s => {
+          s.classList.remove("checked");
+          if (s.dataset.value <= i) {
+            s.classList.add("checked");
+          }
+        });
+      });
+
+      starContainer.appendChild(star);
+    }
+
+    // Submit review
+    function submitReview() {
+      const text = document.getElementById("review-text").value.trim();
+      if (!text) {
+        alert("Please write your review.");
+        return;
+      }
+      if (selectedRating === 0) {
+        alert("Please select a rating.");
+        return;
+      }
+      document.getElementById("review-output").innerHTML = `
+        <strong>Your Review:</strong> ${text}<br>
+        <strong>Rating:</strong> ${selectedRating} star(s)
+      `;
+      document.getElementById("review-text").value = "";
+    }
+
+    function goToProduct(id) {
+      window.location.href = `product.html?id=${id}`;
+    }
+  </script>
+</body>
+</html>
